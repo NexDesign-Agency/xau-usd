@@ -1,4 +1,4 @@
-// historyEngine.ts — Signal History & Win Rate Tracker for Omega BTC
+// historyEngine.ts — Signal History & Win Rate Tracker for Omega XAU
 // Stores signals to localStorage, tracks outcomes (TP1/TP2/SL/Manual Close)
 
 export type SignalOutcome = "TP1" | "TP2" | "SL" | "MANUAL" | "PENDING";

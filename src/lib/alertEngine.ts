@@ -1,4 +1,4 @@
-// alertEngine.ts — Smart Alert System for Omega BTC
+// alertEngine.ts — Smart Alert System for Omega XAU
 // Only fires on HIGH CONFIDENCE signals (reads threshold from ENGINE_CONFIG)
 
 import { ENGINE_CONFIG } from '../constants';

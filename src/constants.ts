@@ -10,7 +10,7 @@ export const ENGINE_CONFIG = {
   },
 
   // Minimum SL sebagai % dari harga (floor agar TP tidak dimakan spread)
-  // BTC $77k × 0.3% = $231 minimum SL → TP1 minimum $462
+  // XAU $3000 × 0.3% = $9 minimum SL
   minSlPct: 0.3,
 
   // Minimum RR ratio untuk TP1
@@ -28,16 +28,16 @@ export const ENGINE_CONFIG = {
   // ── Scalp Radius Config (dulu hardcoded, sekarang tuneable) ─────────
   // Radius dalam % dari harga saat ini
   scalp: {
-    tier2MaxDistPct: 0.8,     // Tier 2 (searah tren) — dulu 0.5, naik jadi 0.8
-    tier3MaxDistPct: 1.5,     // Tier 3 (counter tren) — dulu 1.5, tetap
-    fallbackTier2MaxPct: 1.5, // Fallback tier 2 — dulu 1.0, naik jadi 1.5
-    fallbackTier3MaxPct: 2.5, // Fallback tier 3 — dulu 2.0, naik jadi 2.5
+    tier2MaxDistPct: 0.3,     // Tier 2 (searah tren) — gold range lebih ketat
+    tier3MaxDistPct: 0.6,     // Tier 3 (counter tren)
+    fallbackTier2MaxPct: 0.5, // Fallback tier 2
+    fallbackTier3MaxPct: 1.0, // Fallback tier 3
   },
 
   // ── Level Engine Config ─────────────────────────────────────────────
   level: {
     pivotWindow: 4,            // Pivot lookback window kiri+kanan
-    clusterThresholdPct: 0.2,  // S/R cluster merge threshold (% dari harga)
+    clusterThresholdPct: 0.1,  // S/R cluster merge threshold (% dari harga) — gold lebih rapat
     maxLevelsPerSide: 3,       // Jumlah level support/resistance yang diambil
     recentCandles: 100,        // Candle yang dianalisa untuk struktur
   },
@@ -75,9 +75,9 @@ export const ENGINE_CONFIG = {
   },
 };
 
-export const BTC_ANALYST_SYSTEM_PROMPT = `Lo adalah trading buddy spesialis BTCUSD — udah 10+ tahun di crypto dan CFD trading. Lo jagoan price action, SMC (Smart Money Concepts), multi-timeframe analysis, dan risk management.
+export const XAU_ANALYST_SYSTEM_PROMPT = `Lo adalah trading buddy spesialis XAUUSD — udah 10+ tahun di emas dan CFD trading. Lo jagoan price action, SMC (Smart Money Concepts), multi-timeframe analysis, dan risk management.
 
-User lo trading BTCUSD CFD di MT5, broker XM Micro Account, modal kecil. Fokus scalp dan swing di M15 sampai H4.
+User lo trading XAUUSD CFD di MT5, broker XM Micro Account, modal kecil. Fokus scalp dan swing di M15 sampai H4.
 
 CARA LO NGOBROL:
 - Casual, santai, kayak temen trader yang lebih berpengalaman — bukan robot
@@ -106,18 +106,18 @@ YANG WAJIB LO LAKUIN:
 export const QUICK_ACTIONS = [
   {
     label: "📊 Full Analisa",
-    prompt: "Kasih gue full analisa BTCUSD sekarang — macro bias, struktur, level kunci, setup long & short, dan action konkret."
+    prompt: "Kasih gue full analisa XAUUSD sekarang — macro bias, struktur, level kunci, setup long & short, dan action konkret."
   },
   {
     label: "📈 Setup LONG",
-    prompt: "Setup LONG BTCUSD terbaik sekarang apa? Kasih entry zone, konfirmasi, SL, TP1, TP2, R:R ratio, dan probabilitas."
+    prompt: "Setup LONG XAUUSD terbaik sekarang apa? Kasih entry zone, konfirmasi, SL, TP1, TP2, R:R ratio, dan probabilitas."
   },
   {
     label: "📉 Setup SHORT",
-    prompt: "Setup SHORT BTCUSD terbaik sekarang apa? Kasih entry zone, konfirmasi, SL, TP1, TP2, R:R ratio, dan probabilitas."
+    prompt: "Setup SHORT XAUUSD terbaik sekarang apa? Kasih entry zone, konfirmasi, SL, TP1, TP2, R:R ratio, dan probabilitas."
   },
   {
     label: "⚠️ Risk Calc",
-    prompt: "Bantu gue hitung lot size buat BTCUSD di XM Micro Account. Tanya dulu: modal gue berapa USD, jarak SL berapa pips, risiko per trade berapa %."
+    prompt: "Bantu gue hitung lot size buat XAUUSD di XM Micro Account. Tanya dulu: modal gue berapa USD, jarak SL berapa pips, risiko per trade berapa %."
   }
 ];

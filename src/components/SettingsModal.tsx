@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
-import { X, Key, Cpu, Eye, EyeOff, Save, Zap } from 'lucide-react'
+import { X, Key, Cpu, Eye, EyeOff, Save } from 'lucide-react'
 
 interface Props {
   onClose: () => void
@@ -10,18 +10,29 @@ interface Props {
 }
 
 const MODEL_OPTIONS = [
-  { value: 'google/gemini-flash-1.5', label: 'Gemini Flash 1.5 (Cepat)' },
-  { value: 'google/gemini-pro-2.5', label: 'Gemini Pro 2.5 (Akurat)' },
-  { value: 'anthropic/claude-sonnet-4', label: 'Claude Sonnet 4 (Analitis)' },
-  { value: 'openai/gpt-4o', label: 'GPT-4o (Powerful)' },
-  { value: 'deepseek/deepseek-chat', label: 'DeepSeek V3 (Ekonomis)' },
-  { value: 'meta-llama/llama-4-maverick', label: 'Llama 4 Maverick' },
-  { value: 'qwen/qwen3-235b-a22b', label: 'Qwen 3 235B' },
+  // ── GRATIS (tidak perlu saldo) ──
+  { value: 'deepseek/deepseek-r1:free',            label: '⚡ DeepSeek R1 (GRATIS — Reasoning Terbaik)',  free: true },
+  { value: 'deepseek/deepseek-chat-v3-0324:free',  label: '⚡ DeepSeek V3 (GRATIS — Cepat & Akurat)',     free: true },
+  { value: 'qwen/qwen3-235b-a22b:free',            label: '⚡ Qwen3 235B (GRATIS — Terbesar)',            free: true },
+  { value: 'qwen/qwen3-30b-a3b:free',              label: '⚡ Qwen3 30B (GRATIS — Ringan & Cepat)',       free: true },
+  { value: 'meta-llama/llama-4-maverick:free',     label: '⚡ Llama 4 Maverick (GRATIS)',                  free: true },
+  { value: 'microsoft/phi-4-reasoning-plus:free',  label: '⚡ Phi-4 Reasoning Plus (GRATIS)',              free: true },
+  { value: 'meta-llama/llama-3.3-70b-instruct:free', label: '⚡ Llama 3.3 70B (GRATIS — Stabil)',         free: true },
+  // ── BERBAYAR (butuh saldo OpenRouter) ──
+  { value: 'google/gemini-flash-1.5',              label: 'Gemini Flash 1.5 (Berbayar — Cepat)',         free: false },
+  { value: 'google/gemini-2.5-pro',                label: 'Gemini Pro 2.5 (Berbayar — Akurat)',          free: false },
+  { value: 'anthropic/claude-sonnet-4-5',          label: 'Claude Sonnet 4.5 (Berbayar — Analitis)',     free: false },
+  { value: 'openai/gpt-4o',                        label: 'GPT-4o (Berbayar — Powerful)',                free: false },
+  { value: 'deepseek/deepseek-chat',               label: 'DeepSeek V3 (Berbayar — Ekonomis)',          free: false },
 ]
 
 export default function SettingsModal({ onClose, apiKey: initialKey, model: initialModel, onSave }: Props) {
+  // Kalau model lama tidak ada di list, default ke free terbaik
+  const validModel = MODEL_OPTIONS.find(o => o.value === initialModel)
+    ? initialModel
+    : 'deepseek/deepseek-r1:free'
   const [apiKey, setApiKey] = useState(initialKey)
-  const [model, setModel] = useState(initialModel || MODEL_OPTIONS[0].value)
+  const [model, setModel] = useState(validModel)
   const [showKey, setShowKey] = useState(false)
 
   const handleSave = () => {
@@ -29,6 +40,8 @@ export default function SettingsModal({ onClose, apiKey: initialKey, model: init
     onSave(apiKey.trim(), model)
     onClose()
   }
+
+  const selectedOption = MODEL_OPTIONS.find(o => o.value === model)
 
   return (
     <AnimatePresence>
@@ -89,9 +102,9 @@ export default function SettingsModal({ onClose, apiKey: initialKey, model: init
                 </button>
               </div>
               <p className="text-[8px] text-slate-600 leading-relaxed">
-                Dapatkan API key gratis di{' '}
+                Daftar gratis di{' '}
                 <a href="https://openrouter.ai/keys" target="_blank" rel="noopener" className="text-accent hover:underline">openrouter.ai/keys</a>
-                {' '}— isi saldo minimal $1 untuk mulai.
+                {' '}— model bertanda ⚡ <strong className="text-bull">GRATIS</strong> tidak butuh saldo sama sekali.
               </p>
             </div>
 
@@ -112,15 +125,30 @@ export default function SettingsModal({ onClose, apiKey: initialKey, model: init
                   paddingRight: '2.5rem',
                 }}
               >
-                {MODEL_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value} className="bg-trading-panel text-white">
-                    {opt.label}
-                  </option>
-                ))}
+                <optgroup label="⚡ GRATIS — Tidak Butuh Saldo">
+                  {MODEL_OPTIONS.filter(o => o.free).map((opt) => (
+                    <option key={opt.value} value={opt.value} className="bg-trading-panel text-white">
+                      {opt.label}
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup label="💳 BERBAYAR — Butuh Saldo OpenRouter">
+                  {MODEL_OPTIONS.filter(o => !o.free).map((opt) => (
+                    <option key={opt.value} value={opt.value} className="bg-trading-panel text-white">
+                      {opt.label}
+                    </option>
+                  ))}
+                </optgroup>
               </select>
-              <p className="text-[8px] text-slate-600">
-                Rekomendasi: Gemini Flash 1.5 (paling cepat & murah). Gunakan model lebih besar untuk analisis lebih dalam.
-              </p>
+              {selectedOption?.free ? (
+                <p className="text-[8px] text-bull font-bold">
+                  ✅ Model ini GRATIS — tidak akan kena error 402/kurang saldo.
+                </p>
+              ) : (
+                <p className="text-[8px] text-warning font-bold">
+                  ⚠️ Model berbayar. Pastikan saldo OpenRouter cukup, atau pilih model ⚡ GRATIS di atas.
+                </p>
+              )}
             </div>
           </div>
 
@@ -146,3 +174,5 @@ export default function SettingsModal({ onClose, apiKey: initialKey, model: init
     </AnimatePresence>
   )
 }
+
+

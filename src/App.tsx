@@ -33,7 +33,7 @@ const useTradingView = (containerId: string, isActive: boolean, hideToolbar: boo
         try {
           new window.TradingView.widget({
             autosize: true,
-            symbol: "BINANCE:BTCUSDT",
+            symbol: "BINANCE:XAUUSDT",
             interval: "15",
             timezone: "Etc/UTC",
             theme: "dark",
@@ -109,7 +109,7 @@ export default function App() {
   const [showLevelLines, setShowLevelLines] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [openRouterKey, setOpenRouterKey] = useState(() => localStorage.getItem('omega_openrouter_key') || '');
-  const [openRouterModel, setOpenRouterModel] = useState(() => localStorage.getItem('omega_openrouter_model') || 'google/gemini-flash-1.5');
+  const [openRouterModel, setOpenRouterModel] = useState(() => localStorage.getItem('omega_openrouter_model') || 'deepseek/deepseek-r1:free');
   const [aiAnalysis, setAiAnalysis] = useState<AIAnalysisResult | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
 
@@ -126,7 +126,7 @@ export default function App() {
     setShowSplash(false);
     speakSmartAlert("BUY", "0", "NONE", 0); // warm up
     window.speechSynthesis?.cancel();
-    window.speechSynthesis?.speak(Object.assign(new SpeechSynthesisUtterance("Welcome to BTC USD Signal Omega. Pure Price Action mode active."), { lang: 'en-US', rate: 0.85 }));
+    window.speechSynthesis?.speak(Object.assign(new SpeechSynthesisUtterance("Welcome to XAU USD Signal Omega. Pure Price Action mode active."), { lang: 'en-US', rate: 0.85 }));
     const h = loadHistory();
     const s = calcWinRate(h);
     if (s.total > 0) setQuickWinRate(s.winRate);
@@ -160,14 +160,14 @@ export default function App() {
       let h4Raw: any[] = [], h1Raw: any[] = [], m15Raw: any[] = [], m5Raw: any[] = [];
 
       try {
-        const binanceRes = await fetch("https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT");
+        const binanceRes = await fetch("https://api.binance.com/api/v3/ticker/price?symbol=XAUUSDT");
         if (binanceRes.ok) {
           const d = await binanceRes.json();
           currentPrice = parseFloat(d.price);
         }
 
         const fetchTF = async (interval: string, limit = 150) => {
-          const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=${interval}&limit=${limit}`);
+          const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=XAUUSDT&interval=${interval}&limit=${limit}`);
           if (res.ok) return await res.json();
           return [];
         };
@@ -286,7 +286,7 @@ export default function App() {
 
     const fetchBackgroundData = async () => {
       try {
-        const binanceRes = await fetch("https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT");
+        const binanceRes = await fetch("https://api.binance.com/api/v3/ticker/price?symbol=XAUUSDT");
         let newPrice = 0;
         if (binanceRes.ok) {
           const d = await binanceRes.json();
@@ -294,7 +294,7 @@ export default function App() {
         }
 
         const fetchTF = async (interval: string, limit = 150) => {
-          const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=${interval}&limit=${limit}`);
+          const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=XAUUSDT&interval=${interval}&limit=${limit}`);
           if (res.ok) return await res.json();
           return [];
         };
@@ -375,7 +375,7 @@ export default function App() {
             <TrendingUp size={16} className="text-bull md:w-5 md:h-5" />
           </div>
           <div>
-            <h1 className="font-black text-white tracking-widest text-[11px] md:text-sm italic uppercase italic">BTCUSD <span className="text-bull underline decoration-bull/40 decoration-wavy">SIGNAL OMEGA</span></h1>
+            <h1 className="font-black text-white tracking-widest text-[11px] md:text-sm italic uppercase italic">XAUUSD <span className="text-bull underline decoration-bull/40 decoration-wavy">SIGNAL OMEGA</span></h1>
             <div className="flex items-center gap-2">
               <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-bull/10 border border-bull/20">
                 <span className="w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-bull animate-pulse shadow-[0_0_5px_rgba(0,255,136,0.5)]" />
@@ -387,7 +387,7 @@ export default function App() {
 
         <div className="flex items-center gap-3 md:gap-8">
           <div className="text-right hidden sm:block">
-            <p className="text-[10px] uppercase tracking-widest font-bold opacity-40">BTC PRICE</p>
+            <p className="text-[10px] uppercase tracking-widest font-bold opacity-40">XAU PRICE</p>
             <p className="text-sm md:text-xl font-mono font-black text-white tracking-tighter">
               {analysis?.price ? `$${analysis.price.toLocaleString()}` : "---"}
             </p>
@@ -533,13 +533,13 @@ export default function App() {
                 const push = (sig: typeof p1, clr: string, tag: string) => {
                   if (!sig) return;
                   const e = parseFloat(sig.zone);
-                  if (e > 0) ls.push({ price: e, lbl: `${tag}  $${e.toLocaleString(undefined,{maximumFractionDigits:0})}`, clr, w: 2 });
+                  if (e > 0) ls.push({ price: e, lbl: `${tag}  $${e.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}`, clr, w: 2 });
                 };
 
                 push(p1, '#00ff88', 'PRIMARY');
                 push(p2, '#f59e0b', 'SCALP  ');
                 push(p3, '#f43f5e', 'COUNTER');
-                ls.push({ price: analysis.price, lbl: `NOW   $${analysis.price.toLocaleString(undefined,{maximumFractionDigits:0})}`, clr: '#ffffff', w: 1, dash: '2 2' });
+                ls.push({ price: analysis.price, lbl: `NOW   $${analysis.price.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}`, clr: '#ffffff', w: 1, dash: '2 2' });
 
                 return (
                   <div className="absolute inset-0 z-20" style={{ pointerEvents: 'none' }}>

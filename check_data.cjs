@@ -25,7 +25,7 @@ const calculateRSI = (closes, period = 14) => {
 };
 
 const fetchTF = (interval) => new Promise((resolve) => {
-  https.get(`https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=${interval}&limit=150`, (res) => {
+  https.get(`https://api.binance.com/api/v3/klines?symbol=XAUUSDT&interval=${interval}&limit=150`, (res) => {
     let data = '';
     res.on('data', chunk => data += chunk);
     res.on('end', () => {

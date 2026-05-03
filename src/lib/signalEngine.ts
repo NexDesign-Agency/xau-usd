@@ -357,8 +357,8 @@ export function computeSignals(currentPrice: number, klineData: KlineData): Sign
       if (localTrend === "DOWN" && type === "SELL") tier = 2;
       if (localTrend === "SIDEWAYS") tier = 2;
 
-      // Scalp (M15): radius 1.0%, Counter: radius 1.5%
-      const maxDist = tier === 2 ? 1.0 : 1.5;
+      // Scalp (M15): radius dari ENGINE_CONFIG
+      const maxDist = tier === 2 ? ENGINE_CONFIG.scalp.tier2MaxDistPct : ENGINE_CONFIG.scalp.tier3MaxDistPct;
       if (distPct > maxDist) continue;
 
       // Skip jika tier ini sudah ada (ambil yang terdekat saja)
@@ -453,7 +453,7 @@ export function computeSignals(currentPrice: number, klineData: KlineData): Sign
         const fbDistPct = (Math.abs(currentPrice - fbEntry) / currentPrice) * 100;
 
         // Fallback scalp max 1.5%
-        if (fbDistPct <= 1.5) {
+        if (fbDistPct <= ENGINE_CONFIG.scalp.fallbackTier2MaxPct) {
           const fbSlDist = Math.max(atrM15 * ENGINE_CONFIG.atrMultiplier.scalp, fbEntry * (ENGINE_CONFIG.minSlPct / 100));
           const fbSl = t2type === "BUY" ? fbEntry - fbSlDist : fbEntry + fbSlDist;
           const fbTp1 = t2type === "BUY" ? fbEntry + fbSlDist * 2 : fbEntry - fbSlDist * 2;
@@ -502,7 +502,7 @@ export function computeSignals(currentPrice: number, klineData: KlineData): Sign
         const fb3DistPct = (Math.abs(currentPrice - fb3Entry) / currentPrice) * 100;
 
         // Counter fallback max 2.0%
-        if (fb3DistPct <= 2.0) {
+        if (fb3DistPct <= ENGINE_CONFIG.scalp.fallbackTier3MaxPct) {
           const fb3SlDist = Math.max(atrM15 * ENGINE_CONFIG.atrMultiplier.scalp, fb3Entry * (ENGINE_CONFIG.minSlPct / 100));
           const fb3Sl = t3type === "BUY" ? fb3Entry - fb3SlDist : fb3Entry + fb3SlDist;
           const fb3Tp1 = t3type === "BUY" ? fb3Entry + fb3SlDist * 2 : fb3Entry - fb3SlDist * 2;
